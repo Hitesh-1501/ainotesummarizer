@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 import com.example.ainotesummarizer.model.SummaryMode
 @Entity(tableName = "notes")
 data class NoteEntity(
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val title: String,
     val originalNote: String,

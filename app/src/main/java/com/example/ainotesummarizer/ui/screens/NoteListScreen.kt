@@ -30,17 +30,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.ainotesummarizer.model.NoteUiModel
-import com.example.ainotesummarizer.model.SummaryMode
+import com.example.ainotesummarizer.data.local.NoteEntity
 import com.example.ainotesummarizer.ui.theme.AinotesummarizerTheme
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteListScreen(
+    notes: List<NoteEntity>,
     onAddNoteClick: () -> Unit = {},
     onNoteClick: (Int) -> Unit = {}
 ){
-    val notes = sampleNotes
     Scaffold(
         topBar = {
             TopAppBar(
@@ -86,6 +88,11 @@ fun NoteListScreen(
             item {
                 HeaderSection()
             }
+            if(notes.isEmpty()){
+                item {
+                    EmptyNotesState()
+                }
+            }
             items(
                 items = notes,
                 key = {note -> note.id}
@@ -123,7 +130,7 @@ private fun HeaderSection(){
 
 @Composable
 private fun NoteCard(
-    note: NoteUiModel,
+    note: NoteEntity,
     onClick: () -> Unit
 ){
     Card(
@@ -157,7 +164,7 @@ private fun NoteCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = note.createdDate,
+                    text = formateNoteDate(note.createdAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.52f)
                 )
@@ -168,7 +175,7 @@ private fun NoteCard(
                 contentColor = MaterialTheme.colorScheme.secondary
             ){
                 Text(
-                    text = note.mode.label,
+                    text = formatModeName(note.mode),
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold
@@ -185,37 +192,55 @@ private fun NoteCard(
     }
 }
 
-private val sampleNotes = listOf(
-    NoteUiModel(
-        id = 1,
-        title = "Jetpack Compose Basics",
-        originalNote = "Jetpack Compose is Android's modern toolkit for building native UI.",
-        generatedResult = "Jetpack Compose helps developers build Android UI using Kotlin code instead of XML layouts.",
-        mode = SummaryMode.Summary,
-        createdDate = "Today"
-    ),
-    NoteUiModel(
-        id = 2,
-        title = "Machine Learning Notes",
-        originalNote = "Machine learning allows computers to learn from data and improve over time.",
-        generatedResult = "Simple version: Machine learning helps computers learn patterns from examples.",
-        mode = SummaryMode.Simplify,
-        createdDate = "Yesterday"
-    ),
-    NoteUiModel(
-        id = 3,
-        title = "Room Database",
-        originalNote = "Room is a persistence library that provides an abstraction layer over SQLite.",
-        generatedResult = "- Room stores app data locally\n- It uses entities, DAO, and database classes\n- It works well with Kotlin coroutines",
-        mode = SummaryMode.BulletPoints,
-        createdDate = "Apr 25"
-    )
-)
+@Composable
+private fun EmptyNotesState(){
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+        )
+    ){
+        Column(
+            modifier = Modifier.padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ){
+            Text(
+                text = "No notes yet",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Text(
+                text = "Tap the plus button to create your first AI note.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)
+            )
+        }
+    }
+}
+private fun formatModeName(mode: String): String{
+    return when(mode){
+        "Summary" -> "Summary"
+        "Simplify" -> "Simplify"
+        "Bullet Points" -> "Bullet Points"
+        else -> mode
+    }
+}
+
+private fun formateNoteDate(createdAt: Long): String{
+    val formatter = SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault())
+    return formatter.format(Date(createdAt))
+}
 
 @Preview(showBackground = true)
 @Composable
 fun NoteListPreview() {
     AinotesummarizerTheme{
-       NoteListScreen()
     }
 }

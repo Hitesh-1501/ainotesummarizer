@@ -51,6 +51,6 @@ object FakeSummarizer {
         return text
             .split(".", "!", "?")
             .map{ it.trim() }
-            .filterNot { it.isNotBlank() }
+            .filter{ it.isNotBlank() }
     }
 }

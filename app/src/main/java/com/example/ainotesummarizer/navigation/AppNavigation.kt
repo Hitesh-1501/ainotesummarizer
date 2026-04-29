@@ -1,6 +1,7 @@
 package com.example.ainotesummarizer.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -27,12 +28,14 @@ fun AppNavigation(){
     val noteViewModel: NoteViewModel = viewModel(
         factory = NoteViewModelFactory(repository)
     )
+    val notes = noteViewModel.allNotes.collectAsState(initial = emptyList())
     NavHost(
         navController = navController,
         startDestination = Screen.NotesList.route
     ){
         composable(route = Screen.NotesList.route){
             NoteListScreen(
+                notes = notes.value,
                 onAddNoteClick = {navController.navigate(Screen.AddNote.route)},
                 onNoteClick = {noteId ->
                     // We will open note details in a later step.
