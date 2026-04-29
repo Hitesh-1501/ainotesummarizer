@@ -78,7 +78,14 @@ fun AppNavigation(){
             }
             NoteDetailScreen(
                 note = noteViewModel.selectedNote.value,
-                onBackClick = {navController.popBackStack()}
+                onBackClick = {navController.popBackStack()},
+                onDeleteClick = {
+                    noteViewModel.deleteSelectionNote(
+                        onDeleted = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
             )
         }
     }

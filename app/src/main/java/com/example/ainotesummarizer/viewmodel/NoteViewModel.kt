@@ -52,6 +52,14 @@ class NoteViewModel(
             _selectedNotes.value = repository.getNoteById(noteId)
         }
     }
+    fun deleteSelectionNote(onDeleted: () -> Unit){
+        val note = _selectedNotes.value ?: return
+        viewModelScope.launch {
+            repository.deleteNote(note)
+            _selectedNotes.value = null
+            onDeleted()
+        }
+    }
 }
 class NoteViewModelFactory(
     private val repository: NoteRepository
