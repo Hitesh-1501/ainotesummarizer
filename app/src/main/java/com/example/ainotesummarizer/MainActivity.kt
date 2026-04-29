@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ainotesummarizer.ui.screens.AddNoteScreen
+import com.example.ainotesummarizer.navigation.AppNavigation
 import com.example.ainotesummarizer.ui.screens.NoteListScreen
 import com.example.ainotesummarizer.ui.theme.AinotesummarizerTheme
 
@@ -33,7 +32,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ){
-                    NoteListScreen()
+                    AppNavigation()
                 }
             }
         }
@@ -68,6 +67,6 @@ fun WelcomeScreen() {
 @Composable
 fun GreetingPreview() {
     AinotesummarizerTheme{
-       NoteListScreen()
+       AppNavigation()
     }
 }
