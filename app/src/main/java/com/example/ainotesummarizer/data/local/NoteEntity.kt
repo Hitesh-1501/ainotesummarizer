@@ -10,6 +10,6 @@ data class NoteEntity(
     val title: String,
     val originalNote: String,
     val generatedResult: String,
-    val mode: SummaryMode,
+    val mode: String,
     val createdAt: Long = System.currentTimeMillis()
 )

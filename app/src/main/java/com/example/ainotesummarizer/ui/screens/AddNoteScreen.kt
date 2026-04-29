@@ -44,7 +44,13 @@ import com.example.ainotesummarizer.ui.theme.AinotesummarizerTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddNoteScreen(
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    onSaveNote: (
+            title: String,
+            originalNote: String,
+            generatedResult: String,
+            mode: SummaryMode
+            ) -> Unit = {_, _, _, _ ->}
 ){
     var title by remember{ mutableStateOf("") }
     var noteContent by remember { mutableStateOf("") }
@@ -165,6 +171,34 @@ fun AddNoteScreen(
                     fontWeight = FontWeight.Bold
                 )
             }
+
+            Button(
+                onClick = {
+                    onSaveNote(
+                        title,
+                        noteContent,
+                        generatedResult,
+                        selectedMode
+                    )
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary
+                ),
+                enabled = title.isNotBlank() &&
+                noteContent.isNotBlank() &&
+                generatedResult.isNotBlank()
+
+            ) {
+                Text(
+                    text = "Save Note",
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
             ResultCard(
                 mode = selectedMode,
                 result = generatedResult
