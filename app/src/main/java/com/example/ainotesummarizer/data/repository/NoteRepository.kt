@@ -9,7 +9,7 @@ class NoteRepository(
 ){
     val allNotes: Flow<List<NoteEntity>> = noteDao.getAllNotes()
 
-    suspend fun detNoteById(id: Int): NoteEntity?{
+    suspend fun getNoteById(id: Int): NoteEntity?{
         return noteDao.getNoteById(id)
     }
 

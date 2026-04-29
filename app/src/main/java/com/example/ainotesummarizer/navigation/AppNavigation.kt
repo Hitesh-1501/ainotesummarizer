@@ -1,16 +1,20 @@
 package com.example.ainotesummarizer.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.ainotesummarizer.data.local.NoteDatabase
 import com.example.ainotesummarizer.data.repository.NoteRepository
 import com.example.ainotesummarizer.ui.screens.AddNoteScreen
+import com.example.ainotesummarizer.ui.screens.NoteDetailScreen
 import com.example.ainotesummarizer.ui.screens.NoteListScreen
 import com.example.ainotesummarizer.viewmodel.NoteViewModel
 import com.example.ainotesummarizer.viewmodel.NoteViewModelFactory
@@ -38,7 +42,7 @@ fun AppNavigation(){
                 notes = notes.value,
                 onAddNoteClick = {navController.navigate(Screen.AddNote.route)},
                 onNoteClick = {noteId ->
-                    // We will open note details in a later step.
+                   navController.navigate(Screen.NoteDetail.createRoute(noteId))
                 }
             )
         }
@@ -57,6 +61,24 @@ fun AppNavigation(){
                         }
                     )
                 }
+            )
+        }
+
+        composable(
+            route = Screen.NoteDetail.route,
+            arguments = listOf(
+                navArgument("noteId"){
+                    type = NavType.IntType
+                }
+            )
+        ){backstackEntry ->
+            val noteId = backstackEntry.arguments?.getInt("noteId") ?: 0
+            LaunchedEffect(noteId) {
+                noteViewModel.loadById(noteId)
+            }
+            NoteDetailScreen(
+                note = noteViewModel.selectedNote.value,
+                onBackClick = {navController.popBackStack()}
             )
         }
     }

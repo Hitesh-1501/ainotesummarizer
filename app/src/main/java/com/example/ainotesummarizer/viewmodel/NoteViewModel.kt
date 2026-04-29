@@ -1,5 +1,7 @@
 package com.example.ainotesummarizer.viewmodel
 
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -13,6 +15,11 @@ class NoteViewModel(
     private val repository: NoteRepository
 ): ViewModel(){
     val allNotes: Flow<List<NoteEntity>> = repository.allNotes
+
+
+    private val _selectedNotes = mutableStateOf<NoteEntity?>(null)
+    val selectedNote: State<NoteEntity?> = _selectedNotes
+
     fun saveNote(
         title: String,
         originalNote: String,
@@ -37,6 +44,12 @@ class NoteViewModel(
             )
             repository.insertNote(note)
             onSave()
+        }
+    }
+
+    fun loadById(noteId: Int){
+        viewModelScope.launch {
+            _selectedNotes.value = repository.getNoteById(noteId)
         }
     }
 }
