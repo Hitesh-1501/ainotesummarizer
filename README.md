@@ -40,22 +40,6 @@ The app also stores notes locally using Room Database, so users can view and man
 
 ---
 
-## Project Structure
-
-```text
-ainotesummarizer/
-├── app/
-├── gradle/
-├── build.gradle.kts
-├── settings.gradle.kts
-├── .gitignore
-└── backend/
-    ├── package.json
-    ├── package-lock.json
-    ├── server.js
-    ├── .gitignore
-
-
 ## App Screenshots
 
 ### Home Screen
@@ -72,4 +56,21 @@ ainotesummarizer/
 
 ### Welcome Screen
 <img width="720" height="1600" alt="welcome screen" src="https://github.com/user-attachments/assets/81674fcb-ce8c-4d9a-bdd0-4c29eacc4d5c" />
+
+## Project Structure
+
+```text
+ainotesummarizer/
+├── app/
+├── gradle/
+├── build.gradle.kts
+├── settings.gradle.kts
+├── .gitignore
+└── backend/
+    ├── package.json
+    ├── package-lock.json
+    ├── server.js
+    ├── .gitignore
+
+
 
