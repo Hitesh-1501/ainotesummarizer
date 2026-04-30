@@ -12,6 +12,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ainotesummarizer.data.local.NoteDatabase
+import com.example.ainotesummarizer.data.remote.RetrofitClient
+import com.example.ainotesummarizer.data.repository.AiRepository
 import com.example.ainotesummarizer.data.repository.NoteRepository
 import com.example.ainotesummarizer.ui.screens.AddNoteScreen
 import com.example.ainotesummarizer.ui.screens.NoteDetailScreen
@@ -29,8 +31,14 @@ fun AppNavigation(){
     val repository = remember(database){
         NoteRepository(database.noteDao())
     }
+    val aiRepository = remember {
+        AiRepository(RetrofitClient.aiApi)
+    }
     val noteViewModel: NoteViewModel = viewModel(
-        factory = NoteViewModelFactory(repository)
+        factory = NoteViewModelFactory(
+            repository = repository,
+            aiRepository = aiRepository
+        )
     )
     val notes = noteViewModel.allNotes.collectAsState(initial = emptyList())
     NavHost(
@@ -49,6 +57,15 @@ fun AppNavigation(){
         composable(route = Screen.AddNote.route){
             AddNoteScreen(
                 onBackClick = {navController.popBackStack()},
+                isGenerating = noteViewModel.isGenerating.value,
+                aiError = noteViewModel.aiError.value,
+                onGenerateClick = {noteContent, mode, onResult ->
+                    noteViewModel.generateAiResult(
+                        text = noteContent,
+                        mode = mode,
+                        onResult = onResult
+                    )
+                },
                 onSaveNote = {
                     title, originalNote, generatedResult, mode ->
                     noteViewModel.saveNote(

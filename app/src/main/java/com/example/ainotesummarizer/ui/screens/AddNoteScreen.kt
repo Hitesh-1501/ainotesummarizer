@@ -17,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -38,13 +39,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.ainotesummarizer.model.SummaryMode
-import com.example.ainotesummarizer.summarizer.FakeSummarizer
 import com.example.ainotesummarizer.ui.theme.AinotesummarizerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddNoteScreen(
     onBackClick: () -> Unit = {},
+    isGenerating: Boolean = false,
+    aiError: String? = null,
+    onGenerateClick: (
+        noteContent: String,
+        mode: SummaryMode,
+        onResult: (String) -> Unit
+    ) -> Unit = {_,_,_->},
     onSaveNote: (
             title: String,
             originalNote: String,
@@ -152,10 +159,12 @@ fun AddNoteScreen(
             }
             Button(
                 onClick = {
-                    generatedResult = FakeSummarizer.generate(
-                        text = noteContent,
-                        mode = selectedMode
-                    )
+                   onGenerateClick(
+                       noteContent,
+                       selectedMode
+                   ){result->
+                       generatedResult = result
+                   }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -164,11 +173,24 @@ fun AddNoteScreen(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
-                enabled = noteContent.isNotBlank()
+                enabled = noteContent.isNotBlank() && !isGenerating
             ) {
+                if(isGenerating){
+                    CircularProgressIndicator(
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }else {
+                    Text(
+                        text = "Generate ${selectedMode.label}",
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            if(aiError != null){
                 Text(
-                    text = "Generate ${selectedMode.label}",
-                    fontWeight = FontWeight.Bold
+                    text = aiError,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
 

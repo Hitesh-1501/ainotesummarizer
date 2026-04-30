@@ -238,9 +238,3 @@ private fun formateNoteDate(createdAt: Long): String{
     return formatter.format(Date(createdAt))
 }
 
-@Preview(showBackground = true)
-@Composable
-fun NoteListPreview() {
-    AinotesummarizerTheme{
-    }
-}
