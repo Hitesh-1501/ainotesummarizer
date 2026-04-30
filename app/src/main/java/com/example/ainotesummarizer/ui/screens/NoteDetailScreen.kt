@@ -111,7 +111,7 @@ fun NoteDetailScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "${formatModeName(note.mode)} • ${formatNoteDate(note.createdAt)}",
+                    text = "${formatModeName(note.mode)} - ${formatNoteDate(note.createdAt)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.68f)
                 )

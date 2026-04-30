@@ -18,6 +18,7 @@ import com.example.ainotesummarizer.data.repository.NoteRepository
 import com.example.ainotesummarizer.ui.screens.AddNoteScreen
 import com.example.ainotesummarizer.ui.screens.NoteDetailScreen
 import com.example.ainotesummarizer.ui.screens.NoteListScreen
+import com.example.ainotesummarizer.ui.screens.WelcomeScreen
 import com.example.ainotesummarizer.viewmodel.NoteViewModel
 import com.example.ainotesummarizer.viewmodel.NoteViewModelFactory
 
@@ -43,8 +44,19 @@ fun AppNavigation(){
     val notes = noteViewModel.allNotes.collectAsState(initial = emptyList())
     NavHost(
         navController = navController,
-        startDestination = Screen.NotesList.route
+        startDestination = Screen.Welcome.route
     ){
+        composable(route = Screen.Welcome.route){
+            WelcomeScreen(
+                onFinished = {
+                    navController.navigate(Screen.NotesList.route){
+                        popUpTo(Screen.Welcome.route){
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
         composable(route = Screen.NotesList.route){
             NoteListScreen(
                 notes = notes.value,
